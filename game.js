@@ -7,18 +7,27 @@
   //   '#' = Wall
   //   '.' = Floor
   //   'S' = Player Spawn
-  //   'E' = Exit Door (opens when all plates in room are active)
-  //   'P' = Core Pressure Plate
-  //   '1' = Relay + Core Plate (unlocks Gate 'G' AND counts for Exit 'E')
+  //   'E' = Exit Door (opens when all CORE plates are active)
+  //   'P' = Core Pressure Plate (counts toward the Exit)
+  //   '1' = Relay + Core Plate (opens amber Gate 'G' AND counts for Exit 'E')
   //   'G' = Security Gate (controlled by Relay Plate '1')
+  //   'K' = Signal Node (opens teal Gate 'H' while held; not part of Exit)
+  //   'H' = Signal Gate (controlled by Signal Nodes 'K')
+  //   'a','b','c' = Ordered Seals I, II, III (open violet Gate 'J' when held
+  //                 in ascending order; not part of Exit)
+  //   'J' = Seal Gate (controlled by ordered seals)
   // =========================================================================
   const ROOMS = [
     {
       id: 1,
       name: 'FIRST MEMORY',
       subtitle: 'Temporal Calibration Wing',
+      accent: '#38bdf8',
       hint: 'Walk onto the pressure plate, press [R] to rewind and leave an Echo holding it, then walk to the Exit.',
       clearText: 'Your past movement held the circuit open. Echoes remain deterministic from step zero.',
+      inscriptions: [
+        { x: 5, y: 5, text: 'EVERY STEP LEAVES A WITNESS', size: 0.13, alpha: 0.42 }
+      ],
       layout: [
         '###########',
         '#....P....#',
@@ -33,8 +42,13 @@
       id: 2,
       name: 'TOGETHER',
       subtitle: 'Dual Containment Bay',
+      accent: '#a78bfa',
       hint: 'Both plates must stay occupied at once while you exit. Record Echo 1 on one plate, Echo 2 on the other, then escape.',
       clearText: 'Multiple echoes coexist in the same timeline—each repeating its own recorded route.',
+      inscriptions: [
+        { x: 5.5, y: 6, text: 'ONE BODY. MANY MOMENTS.', size: 0.13, alpha: 0.4 },
+        { x: 2, y: 4, text: 'HOLD THE LINE TOGETHER.', size: 0.11, alpha: 0.34 }
+      ],
       layout: [
         '############',
         '#..P...#####',
@@ -50,8 +64,13 @@
       id: 3,
       name: 'WEIGHT OF THE PAST',
       subtitle: 'Vault Sector 7',
+      accent: '#f59e0b',
       hint: 'Plate [1] unlocks the Amber Gate [G]. Rewind an Echo onto [1], wait [Space] at the gate until it opens, then place Echoes on [P2] & [P3].',
       clearText: 'All three echoes locked the vault circuits in sequence. Containment failed.',
+      inscriptions: [
+        { x: 6.5, y: 7.5, text: 'THE PAST IS HEAVY.', size: 0.12, alpha: 0.38 },
+        { x: 13, y: 4, text: 'LET IT CARRY THE DOOR.', size: 0.11, alpha: 0.32 }
+      ],
       layout: [
         '##############',
         '#.1..#.......#',
@@ -63,9 +82,89 @@
         '#....#.......#',
         '##############'
       ]
+    },
+    {
+      id: 4,
+      name: 'THE OTHER SIDE',
+      subtitle: 'Cross-Section Relay',
+      accent: '#2dd4bf',
+      hint: 'Signal Node [K] opens the teal Gate [H] only while an Echo holds it. Wait for your past self to arrive, cross to the far side, and anchor both Plates [P1] & [P2].',
+      clearText: 'You opened a door from the wrong side of the room. The signal never cared which self held it.',
+      inscriptions: [
+        { x: 3, y: 5.5, text: 'THE FAR DOOR ANSWERS|THE HAND THAT STAYED BEHIND.', size: 0.125, alpha: 0.46 },
+        { x: 3, y: 4, text: 'WHAT YOU LEAVE, OPENS.', size: 0.11, alpha: 0.32 }
+      ],
+      layout: [
+        '###############',
+        '#.....#.......#',
+        '#.K...#.......#',
+        '#.....#.......#',
+        '#.....#.......#',
+        '#.....#...P...#',
+        '#.....#.......#',
+        '#.....#.......#',
+        '#.S...H...P...#',
+        '#.....#....E..#',
+        '###############'
+      ]
+    },
+    {
+      id: 5,
+      name: 'THE SILENT INTERVAL',
+      subtitle: 'Cadence Chamber',
+      accent: '#a78bfa',
+      hint: 'Seals [I] → [II] → [III] must light in that order and stay lit together. Use Wait [Space] to delay an Echo\'s arrival until its turn.',
+      clearText: 'Three timelines spoke in the only order the room would accept. The interval was never empty.',
+      inscriptions: [
+        { x: 8, y: 8, text: 'I WAKE. II ANSWERS. III REMEMBERS.', size: 0.14, alpha: 0.46 },
+        { x: 8, y: 7, text: 'ALL THREE MUST SPEAK AT ONCE.', size: 0.12, alpha: 0.34 },
+        { x: 4, y: 2.6, text: 'THE SILENCE BETWEEN ARRIVALS', size: 0.105, alpha: 0.28 },
+        { x: 12, y: 2.6, text: 'IS PART OF THE ANSWER.', size: 0.105, alpha: 0.28 }
+      ],
+      layout: [
+        '#################',
+        '#.......E.......#',
+        '#.......J.......#',
+        '#..###..#..###..#',
+        '#..a.#.....#.b..#',
+        '#....#.c...#....#',
+        '#....#.....#....#',
+        '#...............#',
+        '#...............#',
+        '#.......S.......#',
+        '#################'
+      ]
+    },
+    {
+      id: 6,
+      name: 'THE LAST ECHO',
+      subtitle: 'The Memory Vault',
+      accent: '#fbbf24',
+      hint: 'Two ordered Seals [I] & [II] open the vault Gate [J]. Let a third Echo cross inside and hold the Core Plate [P1] while your present self reaches the Exit.',
+      clearText: 'The vault opened for the version of you that chose to stay. The last echo was not left behind—it was trusted.',
+      inscriptions: [
+        { x: 4, y: 8, text: 'ORDER OPENS THE WAY IN.', size: 0.12, alpha: 0.4 },
+        { x: 12, y: 8, text: 'WHAT REMAINS OPENS THE WAY OUT.', size: 0.12, alpha: 0.4 },
+        { x: 8, y: 6.6, text: 'THE LAST ECHO IS THE ONE THAT STAYS.', size: 0.13, alpha: 0.46 },
+        { x: 8, y: 4, text: 'YOU ARE THE DOOR YOU WALK THROUGH.', size: 0.095, alpha: 0.3 }
+      ],
+      layout: [
+        '#################',
+        '#....#######....#',
+        '#....#..E..#....#',
+        '#....#..P..#....#',
+        '#....#.....#....#',
+        '#....###J###....#',
+        '#...............#',
+        '#..a........b...#',
+        '#...............#',
+        '#.......S.......#',
+        '#################'
+      ]
     }
   ];
 
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
   const MAX_ECHOES = 3;
   const ECHO_PALETTES = [
     { name: 'CYAN', stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.34)', glow: 'rgba(56, 189, 248, 0.7)' },
@@ -166,6 +265,54 @@
       }
     }
 
+    playNode(kind, on) {
+      this.unlock();
+      if (!on) {
+        this.tone(300, 0.12, 'sine', 0.09, 230);
+      } else if (kind === 'signal') {
+        this.tone(587.33, 0.16, 'triangle', 0.16, 880);
+        this.tone(880, 0.2, 'sine', 0.1, null, 0.04);
+      }
+    }
+
+    playSeal(index, on) {
+      this.unlock();
+      if (!on) {
+        this.tone(320, 0.12, 'sine', 0.08, 240);
+        return;
+      }
+      const base = [523.25, 659.25, 783.99][index % 3];
+      this.tone(base, 0.2, 'triangle', 0.14, base * 1.12);
+      this.tone(base * 1.5, 0.24, 'sine', 0.09, null, 0.05);
+    }
+
+    playSequenceError() {
+      this.unlock();
+      this.tone(180, 0.16, 'sawtooth', 0.1, 120);
+      this.tone(150, 0.2, 'triangle', 0.08, 100, 0.06);
+    }
+
+    playSignalGate(open) {
+      this.unlock();
+      if (open) {
+        this.tone(330, 0.24, 'triangle', 0.16, 660);
+        this.tone(495, 0.28, 'sine', 0.12, null, 0.05);
+      } else {
+        this.tone(280, 0.14, 'triangle', 0.1, 180);
+      }
+    }
+
+    playSealGate(open) {
+      this.unlock();
+      if (open) {
+        [523.25, 659.25, 783.99, 1046.5].forEach((n, idx) => {
+          this.tone(n, 0.3, 'sine', 0.12, null, idx * 0.06);
+        });
+      } else {
+        this.tone(260, 0.18, 'triangle', 0.1, 150);
+      }
+    }
+
     playRoomClear() {
       this.unlock();
       const notes = [392, 493.88, 587.33, 783.99];
@@ -196,8 +343,9 @@
     tiles: [], // 2D array of '#' | '.'
     startPos: { x: 0, y: 0 },
     exit: { x: 0, y: 0, open: false, anim: 0 },
-    plates: [], // { id, x, y, isRelay, active, activeBy, pulse }
-    gates: [],  // { x, y, open, anim }
+    plates: [], // { id, coreId, kind, sealIndex, x, y, active, activeBy, activeStep, pulse }
+    seals: [],  // ordered seal plates, cached on room load
+    gates: [],  // { x, y, kind, open, anim }
     step: 0,
     currentMoves: [], // [{ dx, dy }]
     echoes: [],       // [{ id, paletteIndex, moves, x, y, renderX, renderY, finished, trail }]
@@ -208,6 +356,9 @@
     ambientDust: [],
     rewindFlash: 0,
     roomFade: 1,
+    roomIntro: 0,
+    sealError: 0,
+    sealOrderOk: false,
     shakeTime: 0,
     stats: {
       totalSteps: 0,
@@ -232,21 +383,24 @@
     hudRoomSub: document.getElementById('hud-room-sub'),
     hudStep: document.getElementById('hud-step'),
     hudPlates: document.getElementById('hud-plates'),
+    hudPlatesLabel: document.getElementById('hud-plates-label'),
     echoSlots: Array.from(document.querySelectorAll('.echo-slot')),
-    hintText: document.getElementById('hint-text'),
-    muteLabel: document.getElementById('mute-label'),
+    hintText: document.getElementById('hint-text'),    muteLabel: document.getElementById('mute-label'),
     btnMute: document.getElementById('btn-mute'),
     btnStartMute: document.getElementById('btn-start-mute'),
     startScreen: document.getElementById('start-screen'),
     pauseScreen: document.getElementById('pause-screen'),
     roomClearScreen: document.getElementById('room-clear-screen'),
     victoryScreen: document.getElementById('victory-screen'),
+    clearEyebrow: document.getElementById('clear-eyebrow'),
     clearRoomTitle: document.getElementById('clear-room-title'),
     clearRoomDesc: document.getElementById('clear-room-desc'),
     clearSteps: document.getElementById('clear-steps'),
     clearEchoes: document.getElementById('clear-echoes'),
     victorySteps: document.getElementById('victory-steps'),
-    victoryRewinds: document.getElementById('victory-rewinds')
+    victoryRewinds: document.getElementById('victory-rewinds'),
+    victorySectors: document.getElementById('victory-sectors'),
+    victoryCoda: document.getElementById('victory-coda')
   };
 
   const ctx = el.canvas.getContext('2d');
@@ -268,6 +422,10 @@
 
   function setScreen(screenName) {
     state.screen = screenName;
+    if (screenName !== 'playing') {
+      clearHoldTimer();
+      hideToast();
+    }
     el.startScreen.classList.toggle('hidden', screenName !== 'title');
     el.pauseScreen.classList.toggle('hidden', screenName !== 'paused');
     el.roomClearScreen.classList.toggle('hidden', screenName !== 'room_clear');
@@ -290,12 +448,14 @@
 
   function updateHUD() {
     const room = ROOMS[state.roomIndex];
-    el.hudSector.textContent = `SECTOR 0${room.id} / 0${ROOMS.length}`;
+    el.hudSector.textContent = `SECTOR ${String(room.id).padStart(2, '0')} / ${String(ROOMS.length).padStart(2, '0')}`;
     el.hudRoomName.textContent = room.name;
     el.hudRoomSub.textContent = room.subtitle;
     el.hudStep.textContent = String(state.step).padStart(2, '0');
 
+    const hasNodes = state.plates.some(p => p.kind === 'seal' || p.kind === 'signal');
     const activeCount = state.plates.filter(p => p.active).length;
+    el.hudPlatesLabel.textContent = hasNodes ? 'NODES' : 'PLATES';
     el.hudPlates.textContent = `${activeCount} / ${state.plates.length}`;
     el.hintText.textContent = room.hint;
 
@@ -319,6 +479,42 @@
     });
   }
 
+  function plateLabel(plate) {
+    if (plate.kind === 'relay') return '1';
+    if (plate.kind === 'signal') return 'K';
+    if (plate.kind === 'seal') return ROMAN[plate.sealIndex] || '?';
+    return `P${plate.coreId}`;
+  }
+
+  function plateAccent(plate, activeBy) {
+    if (plate.kind === 'relay') return '#fbbf24';
+    if (plate.kind === 'signal') return '#2dd4bf';
+    if (plate.kind === 'seal') return '#c084fc';
+    return activeBy && activeBy.startsWith('echo') ? '#a78bfa' : '#38bdf8';
+  }
+
+  function sealOrderValid() {
+    const seals = state.seals;
+    if (!seals.length) return false;
+    let last = -1;
+    for (const seal of seals) {
+      if (!seal.active || seal.activeStep === null) return false;
+      if (seal.activeStep <= last) return false;
+      last = seal.activeStep;
+    }
+    return true;
+  }
+
+  function sealArrivalsOrdered() {
+    const arrivals = state.seals
+      .filter(s => s.active && s.activeStep !== null)
+      .sort((a, b) => a.activeStep - b.activeStep);
+    for (let i = 0; i < arrivals.length; i++) {
+      if (arrivals[i].sealIndex !== i) return false;
+    }
+    return true;
+  }
+
   // =========================================================================
   // 5. ROOM LOADING & GAMEPLAY LOGIC
   // =========================================================================
@@ -337,6 +533,10 @@
     state.step = 0;
     state.rewindFlash = 0;
     state.roomFade = 1;
+    state.roomIntro = 2.4;
+    state.sealError = 0;
+    state.sealOrderOk = false;
+    state.exit = { x: 0, y: 0, open: false, anim: 0 };
     state.nextEchoId = 1;
     state.stats.roomSteps = 0;
     state.stats.roomRewinds = 0;
@@ -346,7 +546,8 @@
       state.stats.totalRewinds = 0;
     }
 
-    let plateNum = 1;
+    let plateSerial = 1;
+    let coreNum = 0;
     for (let y = 0; y < state.rows; y++) {
       const row = [];
       for (let x = 0; x < state.cols; x++) {
@@ -359,24 +560,38 @@
             state.startPos = { x, y };
           } else if (ch === 'E') {
             state.exit = { x, y, open: false, anim: 0 };
-          } else if (ch === 'P' || ch === '1') {
+          } else if (ch === 'P' || ch === '1' || ch === 'K' || (ch >= 'a' && ch <= 'f')) {
+            const isCore = ch === 'P' || ch === '1';
+            const kind = ch === '1' ? 'relay' : ch === 'K' ? 'signal' : isCore ? 'core' : 'seal';
+            if (isCore) coreNum += 1;
             state.plates.push({
-              id: plateNum++,
+              id: plateSerial++,
+              coreId: isCore ? coreNum : null,
+              kind,
+              sealIndex: kind === 'seal' ? ch.charCodeAt(0) - 97 : -1,
               x,
               y,
-              isRelay: ch === '1',
               active: false,
               activeBy: null,
+              activeStep: null,
               pulse: 0
             });
-          } else if (ch === 'G') {
-            state.gates.push({ x, y, open: false, anim: 0 });
+          } else if (ch === 'G' || ch === 'H' || ch === 'J') {
+            state.gates.push({
+              x,
+              y,
+              kind: ch === 'G' ? 'relay' : ch === 'H' ? 'signal' : 'seal',
+              open: false,
+              anim: 0
+            });
           }
         }
       }
       state.tiles.push(row);
     }
 
+    state.seals = state.plates.filter(p => p.kind === 'seal').sort((a, b) => a.sealIndex - b.sealIndex);
+    document.documentElement.style.setProperty('--stage-accent', room.accent || '#38bdf8');
     resetPlayerToStart();
     initAmbientDust();
     evaluateMechanisms(false);
@@ -411,16 +626,22 @@
     }
   }
 
+  const MAX_PARTICLES = 220;
+  const MAX_SHOCKWAVES = 10;
+
   function spawnBurst(gx, gy, color, count = 14) {
-    state.shockwaves.push({
-      x: gx + 0.5,
-      y: gy + 0.5,
-      radius: 0.18,
-      maxRadius: 1.05,
-      life: 1,
-      decay: 2.1,
-      color
-    });
+    if (state.shockwaves.length < MAX_SHOCKWAVES) {
+      state.shockwaves.push({
+        x: gx + 0.5,
+        y: gy + 0.5,
+        radius: 0.18,
+        maxRadius: 1.05,
+        life: 1,
+        decay: 2.1,
+        color
+      });
+    }
+    count = Math.min(count, Math.max(0, MAX_PARTICLES - state.particles.length));
     for (let i = 0; i < count; i++) {
       const ang = (Math.PI * 2 * i) / count + Math.random() * 0.45;
       const spd = 0.7 + Math.random() * 2.1;
@@ -450,6 +671,7 @@
   function evaluateMechanisms(withFeedback = true) {
     const prevGatesOpen = state.gates.map(g => g.open);
     const prevExitOpen = state.exit.open;
+    const prevSealOk = state.sealOrderOk;
 
     for (const plate of state.plates) {
       const prevActive = plate.active;
@@ -469,41 +691,81 @@
 
       plate.active = activator !== null;
       plate.activeBy = activator;
+      if (plate.active && !prevActive) {
+        plate.activeStep = state.step;
+      } else if (!plate.active) {
+        plate.activeStep = null;
+      }
 
       if (!prevActive && plate.active) {
         plate.pulse = 1;
         const byEcho = activator.startsWith('echo');
-        const col = byEcho ? '#a78bfa' : '#38bdf8';
-        spawnBurst(plate.x, plate.y, col, 14);
+        const col = plateAccent(plate, activator);
+        spawnBurst(plate.x, plate.y, col, plate.kind === 'core' ? 14 : 12);
         if (withFeedback) {
-          audio.playPlate(true, byEcho);
-          if (byEcho) {
-            const num = activator.split('-')[1];
-            showToast(`Echo ${num} activated Plate ${plate.id}`, 'violet', 1900);
+          if (plate.kind === 'seal') {
+            audio.playSeal(plate.sealIndex, true);
+            const orderOk = sealArrivalsOrdered();
+            if (!orderOk) {
+              state.sealError = 1.8;
+              audio.playSequenceError();
+              showToast(`Seal ${plateLabel(plate)} arrived out of turn — order is I → II → III`, 'amber', 2300);
+            } else if (byEcho) {
+              showToast(`Echo ${activator.split('-')[1]} lit Seal ${plateLabel(plate)}`, 'violet', 1700);
+            }
+          } else if (plate.kind === 'signal') {
+            audio.playNode('signal', true);
+            if (byEcho) showToast(`Echo ${activator.split('-')[1]} holds Signal Node [K]`, 'violet', 1800);
+          } else {
+            audio.playPlate(true, byEcho);
+            if (byEcho) {
+              const num = activator.split('-')[1];
+              showToast(`Echo ${num} activated Plate ${plateLabel(plate)}`, 'violet', 1900);
+            }
           }
         }
       } else if (prevActive && !plate.active && withFeedback) {
-        audio.playPlate(false, false);
+        if (plate.kind === 'seal') audio.playSeal(plate.sealIndex, false);
+        else if (plate.kind === 'signal') audio.playNode('signal', false);
+        else audio.playPlate(false, false);
       }
     }
 
-    // Relay plate ('1') controls security gates
-    const relayPlates = state.plates.filter(p => p.isRelay);
-    const gatesShouldOpen = relayPlates.length > 0 && relayPlates.every(p => p.active);
+    const relayPlates = state.plates.filter(p => p.kind === 'relay');
+    const signalPlates = state.plates.filter(p => p.kind === 'signal');
+    const relayOpen = relayPlates.length > 0 && relayPlates.every(p => p.active);
+    const signalOpen = signalPlates.length > 0 && signalPlates.every(p => p.active);
+    state.sealOrderOk = sealOrderValid();
+
+    const feedbackByKind = {};
     state.gates.forEach((g, idx) => {
-      g.open = gatesShouldOpen;
+      g.open = g.kind === 'relay' ? relayOpen : g.kind === 'signal' ? signalOpen : state.sealOrderOk;
       if (withFeedback && !prevGatesOpen[idx] && g.open) {
-        audio.playDoor(true);
-        spawnBurst(g.x, g.y, '#fbbf24', 18);
-        showToast('Security Gate unlocked by Relay Plate!', 'amber', 2200);
+        if (g.kind === 'signal') audio.playSignalGate(true);
+        else if (g.kind === 'seal') audio.playSealGate(true);
+        else audio.playDoor(true);
+        spawnBurst(g.x, g.y, g.kind === 'relay' ? '#fbbf24' : g.kind === 'signal' ? '#2dd4bf' : '#c084fc', 18);
+        feedbackByKind[g.kind] = true;
       } else if (withFeedback && prevGatesOpen[idx] && !g.open) {
-        audio.playDoor(false);
+        if (g.kind === 'signal') audio.playSignalGate(false);
+        else if (g.kind === 'seal') audio.playSealGate(false);
+        else audio.playDoor(false);
       }
     });
+    if (feedbackByKind.signal) showToast('Signal Gate unlocked by [K]', 'cyan', 2200);
+    if (feedbackByKind.seal) showToast('Seal order accepted — vault gate released', 'violet', 2500);
+    if (feedbackByKind.relay) showToast('Security Gate unlocked by Relay Plate!', 'amber', 2200);
 
-    // Exit opens only when ALL plates in the room are active simultaneously
-    const allPlatesActive = state.plates.length > 0 && state.plates.every(p => p.active);
-    state.exit.open = allPlatesActive;
+    if (state.sealError > 0 && prevSealOk && !state.sealOrderOk) {
+      // A previously ordered sequence was broken by a seal leaving or a late arrival.
+      if (withFeedback) showToast('Seal interval broken — the order must hold together', 'amber', 2200);
+    }
+
+    // Exit opens when all CORE plates (P and relay '1') are active. A room with
+    // only auxiliary nodes uses its gate as the barrier instead.
+    const corePlates = state.plates.filter(p => p.kind === 'core' || p.kind === 'relay');
+    const exitOpen = corePlates.length === 0 || corePlates.every(p => p.active);
+    state.exit.open = exitOpen;
     if (withFeedback && !prevExitOpen && state.exit.open) {
       audio.playDoor(true);
       spawnBurst(state.exit.x, state.exit.y, '#67e8f9', 22);
@@ -532,9 +794,14 @@
         const hitGate = state.gates.find(g => g.x === nx && g.y === ny && !g.open);
         const hitExit = state.exit.x === nx && state.exit.y === ny && !state.exit.open;
         if (hitGate) {
-          showToast('Gate locked — activate Relay Plate [1] or press [Space] to wait for Echo.', 'amber', 2200);
+          const hint = hitGate.kind === 'signal'
+            ? 'Signal Gate locked — leave an Echo on Node [K].'
+            : hitGate.kind === 'seal'
+              ? 'Seal Gate locked — light Seals I → II → III in order, together.'
+              : 'Gate locked — activate Relay Plate [1] or press [Space] to wait for Echo.';
+          showToast(hint, 'amber', 2300);
         } else if (hitExit) {
-          showToast('Exit locked — all pressure plates must be active simultaneously.', 'amber', 2100);
+          showToast('Exit locked — all core pressure plates must be active simultaneously.', 'amber', 2100);
         }
         return;
       }
@@ -554,12 +821,23 @@
           }
           return { x: echo.x, y: echo.y };
         });
-        const plateActiveNext = (plate) => nextEchoPositions.some(pos => pos.x === plate.x && pos.y === plate.y);
-        const relayPlates = state.plates.filter(p => p.isRelay);
-        const gateOpenNext = relayPlates.length > 0 && relayPlates.every(plateActiveNext);
-        const exitOpenNext = state.plates.length > 0 && state.plates.every(plateActiveNext);
+        const plateActiveNext = (plate) =>
+          (nx === plate.x && ny === plate.y) ||
+          nextEchoPositions.some(pos => pos.x === plate.x && pos.y === plate.y);
+        const relayNext = state.plates.filter(p => p.kind === 'relay');
+        const signalNext = state.plates.filter(p => p.kind === 'signal');
+        const sealNext = state.plates.filter(p => p.kind === 'seal');
+        const coreNext = state.plates.filter(p => p.kind === 'core' || p.kind === 'relay');
+        const targetGate = state.gates.find(g => g.x === nx && g.y === ny);
+        let gateOpenNext = true;
+        if (targetGate) {
+          if (targetGate.kind === 'relay') gateOpenNext = relayNext.length > 0 && relayNext.every(plateActiveNext);
+          else if (targetGate.kind === 'signal') gateOpenNext = signalNext.length > 0 && signalNext.every(plateActiveNext);
+          else gateOpenNext = state.sealOrderOk && sealNext.length > 0 && sealNext.every(plateActiveNext);
+        }
+        const exitOpenNext = coreNext.length === 0 || coreNext.every(plateActiveNext);
         const targetClosedNext =
-          (state.gates.some(g => g.x === nx && g.y === ny) && !gateOpenNext) ||
+          (targetGate && !gateOpenNext) ||
           (state.exit.x === nx && state.exit.y === ny && !exitOpenNext);
         if (targetClosedNext) {
           state.player.bumpX = dx * 0.24;
@@ -649,6 +927,9 @@
     state.stats.totalRewinds += 1;
     state.stats.roomRewinds += 1;
     state.rewindFlash = 1.0;
+    state.sealError = 0;
+    state.sealOrderOk = false;
+    for (const plate of state.plates) plate.activeStep = null;
 
     resetPlayerToStart();
     for (const echo of state.echoes) {
@@ -684,6 +965,7 @@
     const room = ROOMS[state.roomIndex];
     if (state.roomIndex < ROOMS.length - 1) {
       audio.playRoomClear();
+      el.clearEyebrow.textContent = `EXIT BREACHED // SECTOR ${String(room.id).padStart(2, '0')} OF ${String(ROOMS.length).padStart(2, '0')}`;
       el.clearRoomTitle.textContent = `${room.name} COMPLETE`;
       el.clearRoomDesc.textContent = room.clearText;
       el.clearSteps.textContent = state.stats.roomSteps;
@@ -693,6 +975,10 @@
       audio.playVictory();
       el.victorySteps.textContent = state.stats.totalSteps;
       el.victoryRewinds.textContent = state.stats.totalRewinds;
+      el.victorySectors.textContent = `${ROOMS.length} / ${ROOMS.length}`;
+      el.victoryCoda.textContent = state.echoes.length > 0
+        ? `Your last echoes are still standing in the vault, holding every door you opened.`
+        : `The vault is quiet. For once, the only footsteps in it are your own.`;
       setScreen('victory');
     }
   }
@@ -805,6 +1091,15 @@
 
   window.addEventListener('blur', clearHoldTimer);
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      clearHoldTimer();
+      if (state.screen === 'playing') setScreen('paused');
+    }
+  });
+
+  window.addEventListener('pagehide', clearHoldTimer);
+
   // UI Button Bindings
   document.getElementById('btn-play').addEventListener('click', () => {
     audio.unlock();
@@ -878,24 +1173,175 @@
   let tileSize = 56;
   let boardW = 600;
   let boardH = 400;
+  let dprLevel = 1;
+  let vignetteGradient = null;
+  const MONO_FONT = '"SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, monospace';
+  const SANS_FONT = '"Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+  const staticCanvas = document.createElement('canvas');
+  const staticCtx = staticCanvas.getContext('2d');
 
   function resizeCanvas() {
     if (!state.cols || !state.rows) return;
     const rect = el.canvasWrap.getBoundingClientRect();
-    const availW = Math.max(320, rect.width - 32);
-    const availH = Math.max(240, rect.height - 24);
+    const availW = Math.max(280, rect.width - 32);
+    const availH = Math.max(220, rect.height - 24);
     tileSize = Math.floor(Math.min(availW / state.cols, availH / state.rows, 76));
-    tileSize = Math.max(32, tileSize);
+    tileSize = Math.max(14, tileSize);
 
     boardW = tileSize * state.cols;
     boardH = tileSize * state.rows;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    el.canvas.width = Math.floor(boardW * dpr);
-    el.canvas.height = Math.floor(boardH * dpr);
+    dprLevel = Math.min(window.devicePixelRatio || 1, 2);
+    el.canvas.width = Math.floor(boardW * dprLevel);
+    el.canvas.height = Math.floor(boardH * dprLevel);
     el.canvas.style.width = `${boardW}px`;
     el.canvas.style.height = `${boardH}px`;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.setTransform(dprLevel, 0, 0, dprLevel, 0, 0);
+
+    staticCanvas.width = Math.floor(boardW * dprLevel);
+    staticCanvas.height = Math.floor(boardH * dprLevel);
+    staticCtx.setTransform(dprLevel, 0, 0, dprLevel, 0, 0);
+
+    vignetteGradient = ctx.createRadialGradient(
+      boardW * 0.5, boardH * 0.5, Math.min(boardW, boardH) * 0.35,
+      boardW * 0.5, boardH * 0.5, Math.max(boardW, boardH) * 0.78
+    );
+    vignetteGradient.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vignetteGradient.addColorStop(1, 'rgba(2, 4, 10, 0.46)');
+    buildStaticLayer();
+  }
+
+  function buildStaticLayer() {
+    if (!state.cols || !state.rows) return;
+    const room = ROOMS[state.roomIndex];
+    const accent = room.accent || '#38bdf8';
+    const sctx = staticCtx;
+
+    sctx.clearRect(0, 0, boardW, boardH);
+
+    const bgGrad = sctx.createRadialGradient(
+      boardW * 0.5, boardH * 0.5, tileSize,
+      boardW * 0.5, boardH * 0.5, Math.max(boardW, boardH) * 0.78
+    );
+    bgGrad.addColorStop(0, '#0e1930');
+    bgGrad.addColorStop(0.62, '#081021');
+    bgGrad.addColorStop(1, '#040711');
+    sctx.fillStyle = bgGrad;
+    sctx.fillRect(0, 0, boardW, boardH);
+
+    // Stage identity: a faint chamber sigil behind the floor plan.
+    sctx.save();
+    sctx.translate(boardW * 0.5, boardH * 0.5);
+    sctx.globalAlpha = 0.1;
+    sctx.strokeStyle = accent;
+    sctx.lineWidth = Math.max(1, tileSize * 0.018);
+    sctx.beginPath();
+    sctx.arc(0, 0, Math.min(boardW, boardH) * 0.36, 0, Math.PI * 2);
+    sctx.stroke();
+    sctx.setLineDash([tileSize * 0.18, tileSize * 0.22]);
+    sctx.beginPath();
+    sctx.arc(0, 0, Math.min(boardW, boardH) * 0.29, 0, Math.PI * 2);
+    sctx.stroke();
+    sctx.setLineDash([]);
+    for (let i = 0; i < 8; i++) {
+      const a = (Math.PI * 2 * i) / 8;
+      sctx.beginPath();
+      sctx.moveTo(Math.cos(a) * Math.min(boardW, boardH) * 0.31, Math.sin(a) * Math.min(boardW, boardH) * 0.31);
+      sctx.lineTo(Math.cos(a) * Math.min(boardW, boardH) * 0.34, Math.sin(a) * Math.min(boardW, boardH) * 0.34);
+      sctx.stroke();
+    }
+    sctx.restore();
+
+    for (let y = 0; y < state.rows; y++) {
+      for (let x = 0; x < state.cols; x++) {
+        if (state.tiles[y][x] === '#') continue;
+        const px = x * tileSize;
+        const py = y * tileSize;
+        const checker = (x + y) % 2 === 0;
+
+        sctx.fillStyle = checker ? 'rgba(18, 31, 56, 0.68)' : 'rgba(13, 23, 44, 0.68)';
+        sctx.fillRect(px + 1, py + 1, tileSize - 2, tileSize - 2);
+
+        sctx.strokeStyle = 'rgba(78, 118, 180, 0.13)';
+        sctx.lineWidth = 1;
+        sctx.strokeRect(px + 1.5, py + 1.5, tileSize - 3, tileSize - 3);
+
+        sctx.fillStyle = 'rgba(103, 232, 249, 0.14)';
+        sctx.fillRect(px + 3, py + 3, 2, 2);
+        sctx.fillRect(px + tileSize - 5, py + tileSize - 5, 2, 2);
+
+        if (y > 0 && state.tiles[y - 1][x] === '#') {
+          const shGrad = sctx.createLinearGradient(px, py, px, py + tileSize * 0.28);
+          shGrad.addColorStop(0, 'rgba(2, 4, 10, 0.55)');
+          shGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
+          sctx.fillStyle = shGrad;
+          sctx.fillRect(px, py, tileSize, tileSize * 0.28);
+        }
+      }
+    }
+
+    drawInscriptions(sctx);
+    drawWallsStatic(sctx);
+  }
+
+  function drawInscriptions(sctx) {
+    const room = ROOMS[state.roomIndex];
+    if (!room.inscriptions) return;
+    const accent = room.accent || '#38bdf8';
+    for (const note of room.inscriptions) {
+      const cx = (note.x + 0.5) * tileSize;
+      const cy = (note.y + 0.5) * tileSize;
+      const size = Math.max(6, tileSize * (note.size || 0.12));
+      sctx.save();
+      sctx.globalAlpha = note.alpha == null ? 0.4 : note.alpha;
+      sctx.fillStyle = accent;
+      sctx.font = `600 ${size}px ${MONO_FONT}`;
+      sctx.textAlign = 'center';
+      sctx.textBaseline = 'middle';
+      const lines = note.text.split('|');
+      lines.forEach((line, idx) => {
+        sctx.fillText(line, cx, cy + (idx - (lines.length - 1) / 2) * size * 1.45, tileSize * 8.5);
+      });
+      sctx.restore();
+    }
+  }
+
+  function drawWallsStatic(sctx) {
+    const room = ROOMS[state.roomIndex];
+    const accent = room.accent || '#38bdf8';
+    for (let y = 0; y < state.rows; y++) {
+      for (let x = 0; x < state.cols; x++) {
+        if (state.tiles[y][x] !== '#') continue;
+        const px = x * tileSize;
+        const py = y * tileSize;
+
+        const wGrad = sctx.createLinearGradient(px, py, px, py + tileSize);
+        wGrad.addColorStop(0, '#223357');
+        wGrad.addColorStop(1, '#0e1629');
+        sctx.fillStyle = wGrad;
+        sctx.fillRect(px, py, tileSize, tileSize);
+
+        sctx.fillStyle = 'rgba(148, 197, 255, 0.2)';
+        sctx.fillRect(px + 1, py + 1, tileSize - 2, 2);
+
+        sctx.strokeStyle = 'rgba(4, 7, 15, 0.78)';
+        sctx.lineWidth = 1;
+        sctx.strokeRect(px + 0.5, py + 0.5, tileSize - 1, tileSize - 1);
+
+        sctx.strokeStyle = 'rgba(84, 126, 194, 0.16)';
+        sctx.strokeRect(px + 4.5, py + 4.5, tileSize - 9, tileSize - 9);
+
+        sctx.fillStyle = 'rgba(125, 175, 240, 0.2)';
+        sctx.fillRect(px + 6, py + 6, 2, 2);
+        sctx.fillRect(px + tileSize - 8, py + 6, 2, 2);
+
+        // Stage accent conduit line inset into every wall panel.
+        sctx.fillStyle = accent;
+        sctx.globalAlpha = 0.16;
+        sctx.fillRect(px + tileSize * 0.5 - 1, py + 4, 2, tileSize - 8);
+        sctx.globalAlpha = 1;
+      }
+    }
   }
 
   window.addEventListener('resize', resizeCanvas);
@@ -944,6 +1390,12 @@
     }
     if (state.roomFade > 0) {
       state.roomFade = Math.max(0, state.roomFade - dt * 2.8);
+    }
+    if (state.roomIntro > 0) {
+      state.roomIntro = Math.max(0, state.roomIntro - dt);
+    }
+    if (state.sealError > 0) {
+      state.sealError = Math.max(0, state.sealError - dt);
     }
     if (state.shakeTime > 0) {
       state.shakeTime = Math.max(0, state.shakeTime - dt);
@@ -1047,46 +1499,8 @@
       ctx.translate((Math.random() - 0.5) * mag, (Math.random() - 0.5) * mag);
     }
 
-    // Background floor base
-    const bgGrad = ctx.createRadialGradient(
-      boardW * 0.5, boardH * 0.5, tileSize,
-      boardW * 0.5, boardH * 0.5, Math.max(boardW, boardH) * 0.78
-    );
-    bgGrad.addColorStop(0, '#0e1930');
-    bgGrad.addColorStop(1, '#050914');
-    ctx.fillStyle = bgGrad;
-    ctx.fillRect(0, 0, boardW, boardH);
-
-    // 1. Floor grid tiles + wall cast shadows
-    for (let y = 0; y < state.rows; y++) {
-      for (let x = 0; x < state.cols; x++) {
-        if (state.tiles[y][x] === '#') continue;
-        const px = x * tileSize;
-        const py = y * tileSize;
-        const checker = (x + y) % 2 === 0;
-
-        ctx.fillStyle = checker ? 'rgba(18, 31, 56, 0.68)' : 'rgba(13, 23, 44, 0.68)';
-        ctx.fillRect(px + 1, py + 1, tileSize - 2, tileSize - 2);
-
-        ctx.strokeStyle = 'rgba(78, 118, 180, 0.13)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(px + 1.5, py + 1.5, tileSize - 3, tileSize - 3);
-
-        // Subtle corner tech crosshairs
-        ctx.fillStyle = 'rgba(103, 232, 249, 0.14)';
-        ctx.fillRect(px + 3, py + 3, 2, 2);
-        ctx.fillRect(px + tileSize - 5, py + tileSize - 5, 2, 2);
-
-        // Soft ambient occlusion shadow under walls above this floor tile
-        if (y > 0 && state.tiles[y - 1][x] === '#') {
-          const shGrad = ctx.createLinearGradient(px, py, px, py + tileSize * 0.28);
-          shGrad.addColorStop(0, 'rgba(2, 4, 10, 0.55)');
-          shGrad.addColorStop(1, 'rgba(2, 4, 10, 0)');
-          ctx.fillStyle = shGrad;
-          ctx.fillRect(px, py, tileSize, tileSize * 0.28);
-        }
-      }
-    }
+    // Cached chamber shell: background, floor, walls and inscriptions.
+    ctx.drawImage(staticCanvas, 0, 0, boardW, boardH);
 
     // 1b. Dynamic Floor Atmospheric Lighting Pass
     drawFloorLight(state.player.renderX + state.player.bumpX, state.player.renderY + state.player.bumpY, 1.9, 'rgba(56, 189, 248, 0.85)', 0.22);
@@ -1096,7 +1510,7 @@
     }
     for (const plate of state.plates) {
       if (plate.active) {
-        const c = plate.isRelay ? 'rgba(251, 191, 36, 0.9)' : 'rgba(103, 232, 249, 0.85)';
+        const c = plateAccent(plate, plate.activeBy);
         drawFloorLight(plate.x, plate.y, 1.6, c, 0.2);
       }
     }
@@ -1108,14 +1522,23 @@
       state.exit.open ? 0.28 : 0.12
     );
 
-    // 2. Floor Conduits connecting plates -> gates / exit
+    // 2. Floor Conduits: core -> exit, relay -> amber, signal -> teal, seals -> violet
     for (const plate of state.plates) {
-      if (plate.isRelay) {
+      if (plate.kind === 'core') {
+        drawConduit(plate.x, plate.y, state.exit.x, state.exit.y, plate.active, '#38bdf8', timeSec);
+      } else if (plate.kind === 'relay') {
         for (const gate of state.gates) {
-          drawConduit(plate.x, plate.y, gate.x, gate.y, plate.active, '#fbbf24', timeSec);
+          if (gate.kind === 'relay') drawConduit(plate.x, plate.y, gate.x, gate.y, plate.active, '#fbbf24', timeSec);
+        }
+      } else if (plate.kind === 'signal') {
+        for (const gate of state.gates) {
+          if (gate.kind === 'signal') drawConduit(plate.x, plate.y, gate.x, gate.y, plate.active, '#2dd4bf', timeSec);
+        }
+      } else if (plate.kind === 'seal') {
+        for (const gate of state.gates) {
+          if (gate.kind === 'seal') drawConduit(plate.x, plate.y, gate.x, gate.y, plate.active, '#c084fc', timeSec);
         }
       }
-      drawConduit(plate.x, plate.y, state.exit.x, state.exit.y, plate.active, '#38bdf8', timeSec);
     }
 
     // 3. Spawn Marker
@@ -1137,7 +1560,7 @@
       ctx.stroke();
 
       ctx.fillStyle = 'rgba(103, 232, 249, 0.48)';
-      ctx.font = `600 ${Math.max(8, Math.floor(tileSize * 0.14))}px ${getComputedStyle(document.body).fontFamily}`;
+      ctx.font = `600 ${Math.max(7, Math.floor(tileSize * 0.14))}px ${SANS_FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText('ORIGIN', sx, sy + tileSize * 0.38);
@@ -1152,9 +1575,8 @@
       const cy = py + tileSize * 0.5;
       const pad = tileSize * 0.15;
       const size = tileSize - pad * 2;
-      const baseColor = plate.isRelay ? '#fbbf24' : '#38bdf8';
-      const echoHeld = plate.activeBy && plate.activeBy.startsWith('echo');
-      const activeColor = echoHeld && !plate.isRelay ? '#a78bfa' : baseColor;
+      const baseColor = plate.kind === 'relay' ? '#fbbf24' : plate.kind === 'signal' ? '#2dd4bf' : plate.kind === 'seal' ? '#c084fc' : '#38bdf8';
+      const activeColor = plateAccent(plate, plate.activeBy);
 
       ctx.save();
       // Outer recessed frame
@@ -1185,13 +1607,40 @@
       ctx.globalAlpha = plate.active ? 0.36 + Math.sin(timeSec * 5.5) * 0.09 : 1;
       ctx.fill();
 
+      // Signal and seal nodes get a second ring so they read differently from core plates.
+      if (plate.kind === 'signal' || plate.kind === 'seal') {
+        ctx.globalAlpha = plate.active ? 0.65 : 0.22;
+        ctx.strokeStyle = baseColor;
+        ctx.setLineDash(plate.kind === 'seal' ? [3, 3] : [2, 4]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, tileSize * 0.28, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
       // Label
       ctx.globalAlpha = 0.94;
       ctx.fillStyle = plate.active ? '#ffffff' : 'rgba(165, 190, 230, 0.68)';
-      ctx.font = `700 ${Math.max(10, Math.floor(tileSize * 0.2))}px monospace`;
+      const label = plateLabel(plate);
+      const fontSize = label.length > 2 ? tileSize * 0.16 : tileSize * 0.2;
+      ctx.font = `700 ${Math.max(8, Math.floor(fontSize))}px ${MONO_FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(plate.isRelay ? '1' : `P${plate.id}`, cx, cy);
+      ctx.fillText(label, cx, cy);
+
+      // Sequence progress pips on each seal.
+      if (plate.kind === 'seal') {
+        const seals = state.seals;
+        const pipR = Math.max(1.5, tileSize * 0.03);
+        seals.forEach((s, i) => {
+          const ox = cx + (i - (seals.length - 1) / 2) * pipR * 3.2;
+          ctx.beginPath();
+          ctx.arc(ox, py + tileSize - pad - pipR * 2, pipR, 0, Math.PI * 2);
+          ctx.fillStyle = s.active ? '#c084fc' : 'rgba(120, 100, 160, 0.32)';
+          ctx.globalAlpha = s.active ? 0.95 : 0.7;
+          ctx.fill();
+        });
+      }
 
       // Activation shockwave ring
       if (plate.pulse > 0) {
@@ -1206,15 +1655,17 @@
       ctx.restore();
     }
 
-    // 5. Security Gates ('G')
+    // 5. Security / Signal / Seal Gates
     for (const gate of state.gates) {
       const px = gate.x * tileSize;
       const py = gate.y * tileSize;
       const slide = gate.anim * (tileSize * 0.4);
+      const gateColor = gate.kind === 'relay' ? '#fbbf24' : gate.kind === 'signal' ? '#2dd4bf' : '#c084fc';
+      const gateBase = gate.kind === 'relay' ? '#f59e0b' : gate.kind === 'signal' ? '#0f766e' : '#7e22ce';
 
       ctx.save();
       // Floor threshold
-      ctx.fillStyle = gate.open ? 'rgba(251, 191, 36, 0.12)' : 'rgba(245, 158, 11, 0.07)';
+      ctx.fillStyle = gate.open ? `${gateColor}1f` : 'rgba(20, 24, 48, 0.5)';
       ctx.fillRect(px + 2, py + 2, tileSize - 4, tileSize - 4);
 
       // Side metallic housings
@@ -1225,9 +1676,9 @@
       if (!gate.open || gate.anim < 0.96) {
         const barH = tileSize * 0.37;
         ctx.fillStyle = '#1b2740';
-        ctx.strokeStyle = '#fbbf24';
+        ctx.strokeStyle = gateColor;
         ctx.lineWidth = 1.6;
-        ctx.shadowColor = '#f59e0b';
+        ctx.shadowColor = gateBase;
         ctx.shadowBlur = 12 * (1 - gate.anim);
 
         // Top & bottom sliding security leaves
@@ -1244,11 +1695,25 @@
           ctx.beginPath();
           ctx.moveTo(px + 6, py + tileSize * 0.5);
           ctx.lineTo(px + tileSize - 6, py + tileSize * 0.5);
-          ctx.strokeStyle = '#fef3c7';
+          ctx.strokeStyle = '#ffffff';
           ctx.lineWidth = 2;
-          ctx.globalAlpha = (0.7 + Math.sin(timeSec * 9) * 0.28) * (1 - gate.anim);
+          ctx.globalAlpha = (0.55 + Math.sin(timeSec * 9) * 0.22) * (1 - gate.anim);
           ctx.stroke();
         }
+      }
+
+      // Seal gates display three order lamps.
+      if (gate.kind === 'seal') {
+        const seals = state.seals;
+        ctx.globalAlpha = 0.95;
+        seals.forEach((s, i) => {
+          const ox = px + tileSize * 0.5 + (i - (seals.length - 1) / 2) * tileSize * 0.16;
+          const oy = py + tileSize * 0.5 - tileSize * 0.28;
+          ctx.beginPath();
+          ctx.arc(ox, oy, Math.max(1.5, tileSize * 0.028), 0, Math.PI * 2);
+          ctx.fillStyle = s.active ? (state.sealOrderOk ? '#e9d5ff' : '#f87171') : 'rgba(120, 100, 160, 0.35)';
+          ctx.fill();
+        });
       }
       ctx.restore();
     }
@@ -1324,45 +1789,18 @@
         ctx.strokeRect(ex + tileSize - 6 - leafW, ey + 6, leafW, tileSize - 12);
       }
 
-      // EXIT beacon text
-      ctx.fillStyle = state.exit.open ? '#ffffff' : 'rgba(252, 165, 165, 0.9)';
-      ctx.font = `700 ${Math.max(9, Math.floor(tileSize * 0.17))}px monospace`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(state.exit.open ? 'EXIT' : 'LOCK', ecx, ecy);
+      // EXIT beacon text (skipped on tiny tiles where it would smear).
+      if (tileSize >= 30) {
+        ctx.fillStyle = state.exit.open ? '#ffffff' : 'rgba(252, 165, 165, 0.9)';
+        ctx.font = `700 ${Math.max(9, Math.floor(tileSize * 0.17))}px ${MONO_FONT}`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(state.exit.open ? 'EXIT' : 'LOCK', ecx, ecy);
+      }
       ctx.restore();
     }
 
-    // 7. Walls ('#') with architectural depth
-    for (let y = 0; y < state.rows; y++) {
-      for (let x = 0; x < state.cols; x++) {
-        if (state.tiles[y][x] !== '#') continue;
-        const px = x * tileSize;
-        const py = y * tileSize;
-
-        const wGrad = ctx.createLinearGradient(px, py, px, py + tileSize);
-        wGrad.addColorStop(0, '#223357');
-        wGrad.addColorStop(1, '#0e1629');
-        ctx.fillStyle = wGrad;
-        ctx.fillRect(px, py, tileSize, tileSize);
-
-        // Top bevel highlight
-        ctx.fillStyle = 'rgba(148, 197, 255, 0.2)';
-        ctx.fillRect(px + 1, py + 1, tileSize - 2, 2);
-
-        // Inner panel inset & rivets
-        ctx.strokeStyle = 'rgba(4, 7, 15, 0.78)';
-        ctx.lineWidth = 1;
-        ctx.strokeRect(px + 0.5, py + 0.5, tileSize - 1, tileSize - 1);
-
-        ctx.strokeStyle = 'rgba(84, 126, 194, 0.16)';
-        ctx.strokeRect(px + 4.5, py + 4.5, tileSize - 9, tileSize - 9);
-
-        ctx.fillStyle = 'rgba(125, 175, 240, 0.2)';
-        ctx.fillRect(px + 6, py + 6, 2, 2);
-        ctx.fillRect(px + tileSize - 8, py + 6, 2, 2);
-      }
-    }
+    // 7. Walls are baked into the cached chamber shell.
 
     // 8. Echoes (Translucent Cyan / Violet with ribbon trails & afterimages)
     state.echoes.forEach((echo, idx) => {
@@ -1459,7 +1897,7 @@
       // Echo index label
       ctx.shadowBlur = 0;
       ctx.fillStyle = '#ffffff';
-      ctx.font = `700 ${Math.max(9, Math.floor(tileSize * 0.19))}px monospace`;
+      ctx.font = `700 ${Math.max(9, Math.floor(tileSize * 0.19))}px ${MONO_FONT}`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       ctx.fillText(`E${idx + 1}`, 0, 0.5);
@@ -1567,14 +2005,18 @@
     }
 
     for (const pt of state.particles) {
+      const life = Math.max(0, pt.life);
       ctx.save();
       ctx.globalCompositeOperation = 'lighter';
-      ctx.globalAlpha = Math.max(0, pt.life);
+      // Two cheap passes instead of a shadow blur per particle.
+      ctx.globalAlpha = life * 0.22;
       ctx.fillStyle = pt.color;
-      ctx.shadowColor = pt.color;
-      ctx.shadowBlur = 10;
       ctx.beginPath();
-      ctx.arc(pt.x * tileSize, pt.y * tileSize, pt.size, 0, Math.PI * 2);
+      ctx.arc(pt.x * tileSize, pt.y * tileSize, pt.size * 2.1, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.globalAlpha = life;
+      ctx.beginPath();
+      ctx.arc(pt.x * tileSize, pt.y * tileSize, pt.size * 0.7, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
     }
@@ -1605,15 +2047,45 @@
     }
 
     // 12. Subtle Chamber Vignette & Room Transition Fade
-    {
-      const vig = ctx.createRadialGradient(
-        boardW * 0.5, boardH * 0.5, Math.min(boardW, boardH) * 0.35,
-        boardW * 0.5, boardH * 0.5, Math.max(boardW, boardH) * 0.78
-      );
-      vig.addColorStop(0, 'rgba(0, 0, 0, 0)');
-      vig.addColorStop(1, 'rgba(2, 4, 10, 0.42)');
-      ctx.fillStyle = vig;
+    if (vignetteGradient) {
+      ctx.fillStyle = vignetteGradient;
       ctx.fillRect(0, 0, boardW, boardH);
+    }
+
+    // 13. Stage introduction card (fades in above the chamber briefly)
+    if (state.roomIntro > 0 && state.screen !== 'title') {
+      const room = ROOMS[state.roomIndex];
+      const accent = room.accent || '#38bdf8';
+      const elapsed = 2.4 - state.roomIntro;
+      const alpha = Math.max(0, Math.min(1, elapsed / 0.4, state.roomIntro / 0.65));
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = 'rgba(3, 6, 14, 0.5)';
+      ctx.fillRect(0, 0, boardW, boardH);
+      const boxW = Math.min(boardW * 0.72, 420);
+      const boxH = Math.min(boardH * 0.24, 108);
+      const bx = (boardW - boxW) / 2;
+      const by = (boardH - boxH) / 2;
+      ctx.fillStyle = 'rgba(5, 9, 20, 0.72)';
+      drawRoundedRect(bx, by, boxW, boxH, 10);
+      ctx.fill();
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = alpha * 0.5;
+      ctx.lineWidth = 1;
+      ctx.stroke();
+      ctx.globalAlpha = alpha;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillStyle = accent;
+      ctx.font = `700 ${Math.max(8, tileSize * 0.13)}px ${MONO_FONT}`;
+      ctx.fillText(`SECTOR ${String(room.id).padStart(2, '0')} // ${room.subtitle.toUpperCase()}`, boardW / 2, by + boxH * 0.3);
+      ctx.fillStyle = '#f2f7ff';
+      ctx.font = `800 ${Math.max(13, tileSize * 0.26)}px ${SANS_FONT}`;
+      ctx.fillText(room.name, boardW / 2, by + boxH * 0.58);
+      ctx.fillStyle = accent;
+      ctx.globalAlpha = alpha * 0.7;
+      ctx.fillRect(boardW / 2 - boxW * 0.16, by + boxH * 0.79, boxW * 0.32, 1);
+      ctx.restore();
     }
 
     if (state.roomFade > 0) {
@@ -1637,6 +2109,20 @@
       render(now / 1000);
     }
     requestAnimationFrame(frame);
+  }
+
+  // Lightweight debug surface for automated mechanics tests (?debug=1 only).
+  if (new URLSearchParams(window.location.search).has('debug')) {
+    window.__ECHOES_DEBUG__ = {
+      ROOMS,
+      state,
+      loadRoom,
+      advanceStep,
+      triggerRewind,
+      restartCurrentRoom,
+      evaluateMechanisms,
+      setScreen
+    };
   }
 
   // Initialize Room 1 behind title screen for atmospheric backdrop
