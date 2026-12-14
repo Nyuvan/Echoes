@@ -161,10 +161,98 @@
         '#.......S.......#',
         '#################'
       ]
+    },
+    {
+      id: 7,
+      name: 'THE FRACTURED PATH',
+      subtitle: 'Mirror Geometry Wing',
+      accent: '#f472b6',
+      hint: 'A fractured labyrinth of pillars. Three ordered seals [a][b][c] must light I→II→III and stay lit together. Weave Echoes between the pillars, use Wait [Space] to stagger arrivals, and the seal gate [J] will open the way to the exit.',
+      clearText: 'The seals spoke in sequence through the fractures. The gate answered.',
+      inscriptions: [
+        { x: 10, y: 1.8, text: 'THE PATH IS BROKEN ON PURPOSE.', size: 0.105, alpha: 0.44 },
+        { x: 4, y: 6, text: 'WEAVE BETWEEN THE FALLEN COLUMNS.', size: 0.10, alpha: 0.38 },
+        { x: 16, y: 6, text: 'FIRST, SECOND, THIRD — NEVER TOGETHER AT ONCE.', size: 0.095, alpha: 0.38 },
+        { x: 10, y: 11, text: 'THE CRACKS SHOW THE ROUTE.', size: 0.10, alpha: 0.38 }
+      ],
+      layout: [
+        '####################',
+        '#........E.........#',
+        '#........J.........#',
+        '#..###...#...###...#',
+        '#..a.....#.....b...#',
+        '#..#.....#........##',
+        '#..#..c.........##.#',
+        '#.....#.....#......#',
+        '#..##.#..##.#..##..#',
+        '#..................#',
+        '#..##..##..##..##..#',
+        '#.........S........#',
+        '####################'
+      ]
+    },
+    {
+      id: 8,
+      name: 'THE UNWRITTEN RULE',
+      subtitle: 'Logic & Glyph Archives',
+      accent: '#60a5fa',
+      hint: 'The nearest seal is the LAST to wake. Read the glyphs: the farthest pillar wakes first, the middle answers, and the seal at your feet remembers. Light [a]→[b]→[c] in that order — proximity is the trap.',
+      clearText: 'The rule was never hidden. It was waiting to be read in the space between symbols.',
+      inscriptions: [
+        { x: 10, y: 1.8, text: 'NEAREST IS NOT FIRST.', size: 0.12, alpha: 0.5 },
+        { x: 3, y: 4, text: 'THE FARTEST WAKES FIRST.', size: 0.10, alpha: 0.42 },
+        { x: 17, y: 6, text: 'THE MIDDLE ANSWERS SECOND.', size: 0.10, alpha: 0.42 },
+        { x: 3, y: 10, text: 'THE ONE AT YOUR FEET|REMEMBERS LAST.', size: 0.10, alpha: 0.42 }
+      ],
+      layout: [
+        '####################',
+        '#........E.........#',
+        '#........J.........#',
+        '#..a....###........#',
+        '#......##......###.#',
+        '#................b.#',
+        '#..###.......###...#',
+        '#..................#',
+        '#.........c........#',
+        '#..###.......###...#',
+        '#..................#',
+        '#.........S........#',
+        '####################'
+      ]
+    },
+    {
+      id: 9,
+      name: 'WHAT REMAINS',
+      subtitle: 'The Final Threshold',
+      accent: '#fde047',
+      hint: 'Everything converges. Echo 1 holds Signal Node [K] to open Gate [H]. Echoes 2 and 3 slip through [H] and light Seals [a] then [b] in order, opening the vault Gate [J]. Then walk the same road yourself and take the exit.',
+      clearText: 'The facility does not remember those who left. It remembers those who chose to remain.',
+      inscriptions: [
+        { x: 10, y: 1, text: 'NINE SECTORS. ONE TRUTH.', size: 0.12, alpha: 0.5 },
+        { x: 3, y: 4, text: 'THE SIGNAL CALLS.', size: 0.10, alpha: 0.42 },
+        { x: 17, y: 4, text: 'THE SEALS ANSWER.', size: 0.10, alpha: 0.42 },
+        { x: 3, y: 10, text: 'FIRST THE WEST HAND.|THEN THE EAST VOICES.', size: 0.095, alpha: 0.42 },
+        { x: 10, y: 7, text: 'YOU WERE NEVER THE ESCAPE.|YOU WERE THE KEY.', size: 0.11, alpha: 0.46 }
+      ],
+      layout: [
+        '####################',
+        '#....#.......#.....#',
+        '#.K..#..a....#.....#',
+        '#....#.......#.....#',
+        '#....#.......#.....#',
+        '#....#.......#.....#',
+        '#....H.......J....E#',
+        '#....#.......#.....#',
+        '#....#.......#.....#',
+        '#....#.......#.....#',
+        '#....#...b...#.....#',
+        '#S...#.......#.....#',
+        '####################'
+      ]
     }
   ];
 
-  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+  const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
   const MAX_ECHOES = 3;
   const ECHO_PALETTES = [
     { name: 'CYAN', stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.34)', glow: 'rgba(56, 189, 248, 0.7)' },
@@ -885,13 +973,14 @@
       }
     }
 
-    evaluateMechanisms(true);
-    updateHUD();
-
-    // Check room exit condition
+    // Check room exit condition BEFORE evaluateMechanisms so the player can
+    // step onto the Exit tile while it's still open from the previous frame.
     if (state.player.x === state.exit.x && state.player.y === state.exit.y && state.exit.open) {
       completeCurrentRoom();
     }
+
+    evaluateMechanisms(true);
+    updateHUD();
   }
 
   function triggerRewind() {
@@ -1249,6 +1338,43 @@
       sctx.moveTo(Math.cos(a) * Math.min(boardW, boardH) * 0.31, Math.sin(a) * Math.min(boardW, boardH) * 0.31);
       sctx.lineTo(Math.cos(a) * Math.min(boardW, boardH) * 0.34, Math.sin(a) * Math.min(boardW, boardH) * 0.34);
       sctx.stroke();
+    }
+    sctx.restore();
+
+    // Stage-specific architectural motif (baked into the cached layer).
+    sctx.save();
+    sctx.strokeStyle = accent;
+    sctx.fillStyle = accent;
+    if (room.id === 7) { // Fractured Path: diagonal fracture cracks
+      sctx.globalAlpha = 0.16;
+      sctx.lineWidth = Math.max(1, tileSize * 0.03);
+      const cracks = [[0.15, 0.2, 0.45, 0.55], [0.85, 0.15, 0.55, 0.45], [0.2, 0.85, 0.5, 0.6], [0.8, 0.8, 0.6, 0.55], [0.5, 0.05, 0.48, 0.3]];
+      for (const [x1, y1, x2, y2] of cracks) {
+        sctx.beginPath();
+        sctx.moveTo(boardW * x1, boardH * y1);
+        sctx.lineTo(boardW * (x1 + x2) / 2 + tileSize * 0.3, boardH * (y1 + y2) / 2);
+        sctx.lineTo(boardW * x2, boardH * y2);
+        sctx.stroke();
+      }
+    } else if (room.id === 8) { // Unwritten Rule: glyph grid of dashes and dots
+      sctx.globalAlpha = 0.13;
+      const step = tileSize * 1.6;
+      for (let gx = step; gx < boardW; gx += step) {
+        for (let gy = step; gy < boardH; gy += step) {
+          const on = ((gx / step) | 0) + ((gy / step) | 0) % 3 === 0;
+          if (on) sctx.fillRect(gx - tileSize * 0.16, gy - 1, tileSize * 0.32, 2);
+          else { sctx.beginPath(); sctx.arc(gx, gy, 1.6, 0, Math.PI * 2); sctx.fill(); }
+        }
+      }
+    } else if (room.id === 9) { // What Remains: threshold beams + concentric rings
+      sctx.globalAlpha = 0.12;
+      sctx.lineWidth = Math.max(1, tileSize * 0.03);
+      for (const fx of [0.18, 0.5, 0.82]) {
+        sctx.beginPath(); sctx.moveTo(boardW * fx, 0); sctx.lineTo(boardW * fx, boardH); sctx.stroke();
+      }
+      for (const rr of [0.16, 0.24, 0.32]) {
+        sctx.beginPath(); sctx.arc(boardW * 0.5, boardH * 0.5, Math.min(boardW, boardH) * rr, 0, Math.PI * 2); sctx.stroke();
+      }
     }
     sctx.restore();
 

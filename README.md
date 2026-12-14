@@ -2,7 +2,7 @@
 
 A 2D time-loop puzzle game where every movement can become part of your next solution. Record your actions, rewind time and watch your previous self return as an echo, repeating everything you did. Use these echoes to activate switches, unlock doors and solve puzzles that would otherwise be impossible alone.
 
-Six sectors, one facility, and a growing chorus of your own past selves.
+Nine sectors, one facility, and a growing chorus of your own past selves.
 
 **Your past is not behind you. It's part of your next move.**
 
