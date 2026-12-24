@@ -26,4 +26,4 @@ node tests/game-logic.test.mjs
 
 ## Deploy
 
-Deployed to production at <https://deft-rugelach-44e074.netlify.app>.
+Deployed to production at <https://echoes-lb15.netlify.app/>.
